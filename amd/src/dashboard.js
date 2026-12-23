@@ -86,7 +86,15 @@ define(['jquery', 'core/ajax', 'core/notification', 'local_adminreport/charts'],
                 currentPeriod = (config && config.initialPeriod) || 'week';
                 currentTab = (config && config.initialTab) || 'plans';
 
-                if (config && config.initialData && config.initialData.delivered_pies) {
+                // Read delivered pies data from embedded DOM JSON or config.
+                var piesEl = document.getElementById('adminreport-delivered-pies-data');
+                if (piesEl && piesEl.textContent) {
+                    try {
+                        deliveredPiesData = JSON.parse(piesEl.textContent);
+                    } catch (e) {
+                        console.error('local_adminreport: Failed to parse pies data', e);
+                    }
+                } else if (config && config.initialData && config.initialData.delivered_pies) {
                     deliveredPiesData = config.initialData.delivered_pies;
                 }
 

@@ -83,12 +83,11 @@ if ($loctype) {
 
 $isrtl = right_to_left();
 
-// 5. Initialise AMD dashboard controller.
+// 5. Initialise AMD dashboard controller with lightweight config.
 $PAGE->requires->js_call_amd('local_adminreport/dashboard', 'init', [[
     'isRtl'         => $isrtl,
     'initialPeriod' => $period,
     'initialTab'    => $tab,
-    'initialData'   => $reportdata,
 ]]);
 
 // Action handlers.
@@ -183,6 +182,7 @@ $templatedata = [
     'runs_manage_url'          => (new moodle_url('/local/adminreport/runs.php'))->out(false),
     'import_url'               => (new moodle_url('/local/adminreport/import.php'))->out(false),
     'sync_courses_url'         => (new moodle_url('/local/adminreport/index.php', ['action' => 'sync_courses', 'period' => $period, 'tab' => $tab, 'sesskey' => sesskey()]))->out(false),
+    'delivered_pies_json'      => json_encode($reportdata['delivered_pies'] ?? new stdClass()),
 ];
 
 echo $OUTPUT->header();

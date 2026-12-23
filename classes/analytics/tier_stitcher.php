@@ -906,7 +906,6 @@ class tier_stitcher {
         $wheres = [
             'r.is_cancelled = 0',
             'r.enddate <= :pend',
-            'r.startdate <= :pend',
             'r.enddate >= :pstart',
         ];
 
@@ -1012,7 +1011,6 @@ class tier_stitcher {
         $wheres = [
             'r.is_cancelled = 0',
             'r.enddate <= :pend',
-            'r.startdate <= :pend',
             'r.enddate >= :pstart',
         ];
 
@@ -1106,7 +1104,6 @@ class tier_stitcher {
         $wheres = [
             'r.is_cancelled = 0',
             'r.enddate <= :pend',
-            'r.startdate <= :pend',
             'r.enddate >= :pstart',
         ];
 
@@ -1179,7 +1176,6 @@ class tier_stitcher {
         $wheres = [
             'r.is_cancelled = 0',
             'r.enddate <= :pend',
-            'r.startdate <= :pend',
             'r.enddate >= :pstart',
         ];
 

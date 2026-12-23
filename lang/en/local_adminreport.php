@@ -268,4 +268,13 @@ $string['kpi_at_risk_sub'] = 'Requires intervention';
 $string['welcome_title'] = 'Welcome to Executive Intelligence Dashboard';
 $string['welcome_subtitle'] = 'Integrated operational monitoring and statistical analytics system';
 
+// Common and table headers.
+$string['metric'] = 'Metric';
+$string['idnumber'] = 'ID / National ID';
+$string['email'] = 'Email';
+$string['course'] = 'Course';
+$string['search'] = 'Search...';
+$string['startdate'] = 'Start Date';
+$string['enddate'] = 'End Date';
+
 
